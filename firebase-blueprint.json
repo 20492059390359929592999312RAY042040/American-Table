@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user account profile and preferences stored under /users/{userId}. Strictly restricted to owner and admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "bio": { "type": "string", "maxLength": 400 },
+        "homeState": { "type": "string", "maxLength": 60 },
+        "measurementUnit": { "type": "string", "enum": ["imperial", "metric"] },
+        "dietaryPreferences": { "type": "array", "description": "Up to 10 dietary preference strings" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "measurementUnit", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "Public Profile",
+      "description": "Non-PII public profile displayed on recipes and reviews under /public_profiles/{userId}.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "bio": { "type": "string", "maxLength": 400 },
+        "homeState": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "updatedAt"]
+    },
+    "Recipe": {
+      "title": "Recipe",
+      "description": "Published or community-submitted recipe under /recipes/{recipeId}.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "story": { "type": "string", "maxLength": 2500 },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorPhoto": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "maxLength": 60 },
+        "region": { "type": "string", "maxLength": 60 },
+        "states": { "type": "array", "description": "Up to 5 associated US state slugs" },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "prepTimeMinutes": { "type": "number" },
+        "cookTimeMinutes": { "type": "number" },
+        "servings": { "type": "number" },
+        "difficulty": { "type": "string", "enum": ["Easy", "Moderate", "Challenging"] },
+        "ingredients": { "type": "array", "description": "Up to 50 structured ingredient objects" },
+        "instructions": { "type": "array", "description": "Up to 35 step strings" },
+        "historicalBasis": { "type": "string", "maxLength": 600 },
+        "sourceType": { "type": "string", "enum": ["editorial", "community"] },
+        "status": { "type": "string", "enum": ["published", "pending", "flagged", "rejected"] },
+        "moderationNotes": { "type": "string", "maxLength": 600 },
+        "isFeatured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "slug", "summary", "authorId", "authorName", "category", "region",
+        "states", "prepTimeMinutes", "cookTimeMinutes", "servings", "difficulty",
+        "ingredients", "instructions", "sourceType", "status", "isFeatured",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "RecipePhoto": {
+      "title": "Recipe Photo",
+      "description": "Photograph linked to a recipe under /recipes/{recipeId}/photos/{photoId}.",
+      "type": "object",
+      "properties": {
+        "recipeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploaderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploaderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "imageUrl": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "caption": { "type": "string", "maxLength": 240 },
+        "kind": { "type": "string", "enum": ["recipe", "review"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipeId", "uploaderId", "uploaderName", "imageUrl", "kind", "createdAt"]
+    },
+    "RecipeReview": {
+      "title": "Recipe Review",
+      "description": "Single review and star rating per user per recipe under /recipes/{recipeId}/reviews/{userId}.",
+      "type": "object",
+      "properties": {
+        "recipeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "userPhoto": { "type": "string", "maxLength": 1000 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1200 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipeId", "userId", "userName", "rating", "comment", "createdAt", "updatedAt"]
+    },
+    "SavedRecipe": {
+      "title": "Saved Recipe",
+      "description": "Recipe saved to a user's personal cookbook under /users/{userId}/saved_recipes/{recipeId}.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipeTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "recipeCategory": { "type": "string", "maxLength": 60 },
+        "recipeImageUrl": { "type": "string", "maxLength": 1000 },
+        "collectionIds": { "type": "array", "description": "Up to 20 collection IDs" },
+        "personalNotes": { "type": "string", "maxLength": 1500 },
+        "savedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "recipeId", "recipeTitle", "collectionIds", "personalNotes", "savedAt", "updatedAt"]
+    },
+    "CookbookCollection": {
+      "title": "Cookbook Collection",
+      "description": "Custom recipe collection under /users/{userId}/collections/{collectionId}.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "createdAt", "updatedAt"]
+    },
+    "MealPlanEntry": {
+      "title": "Meal Plan Entry",
+      "description": "Scheduled meal for a specific date and slot under /users/{userId}/meal_plans/{mealId}.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "mealType": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+        "recipeId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "servings": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "mealType", "title", "servings", "notes", "createdAt", "updatedAt"]
+    },
+    "GroceryList": {
+      "title": "Grocery List",
+      "description": "User-owned grocery list header under /users/{userId}/grocery_lists/{listId}.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "createdAt", "updatedAt"]
+    },
+    "GroceryListItem": {
+      "title": "Grocery List Item",
+      "description": "Ingredient line item inside a grocery list under /users/{userId}/grocery_lists/{listId}/items/{itemId}.",
+      "type": "object",
+      "properties": {
+        "listId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "rawQuantity": { "type": "string", "maxLength": 80 },
+        "department": {
+          "type": "string",
+          "enum": ["Produce", "Meat & Seafood", "Dairy & Eggs", "Bakery", "Pantry", "Spices & Herbs", "Frozen", "Beverages", "Other"]
+        },
+        "purchased": { "type": "boolean" },
+        "sourceRecipeIds": { "type": "array", "description": "Up to 20 source recipe IDs" },
+        "notes": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listId", "userId", "name", "department", "purchased", "sourceRecipeIds", "createdAt", "updatedAt"]
+    },
+    "RecipeReport": {
+      "title": "Recipe Report",
+      "description": "Community moderation report under /recipe_reports/{reportId}. Readable only by admins and the reporter.",
+      "type": "object",
+      "properties": {
+        "recipeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipeTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "reporterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "enum": ["Spam", "Misleading Information", "Inappropriate Content", "Incorrect State Attribution", "Other"] },
+        "details": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipeId", "recipeTitle", "reporterId", "reason", "details", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile and preferences"
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public author profile without PII"
+    },
+    "/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/Recipe" },
+      "description": "Public and community recipes"
+    },
+    "/recipes/{recipeId}/photos/{photoId}": {
+      "schema": { "$ref": "#/entities/RecipePhoto" },
+      "description": "Photographs associated with a recipe"
+    },
+    "/recipes/{recipeId}/reviews/{userId}": {
+      "schema": { "$ref": "#/entities/RecipeReview" },
+      "description": "User reviews and ratings (one document per user ID to prevent duplicate ratings)"
+    },
+    "/users/{userId}/saved_recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/SavedRecipe" },
+      "description": "User personal cookbook saved recipes with notes and collection links"
+    },
+    "/users/{userId}/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/CookbookCollection" },
+      "description": "Custom cookbook collections owned by the user"
+    },
+    "/users/{userId}/meal_plans/{mealId}": {
+      "schema": { "$ref": "#/entities/MealPlanEntry" },
+      "description": "User meal preparation calendar entries"
+    },
+    "/users/{userId}/grocery_lists/{listId}": {
+      "schema": { "$ref": "#/entities/GroceryList" },
+      "description": "User grocery list headers"
+    },
+    "/users/{userId}/grocery_lists/{listId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/GroceryListItem" },
+      "description": "User grocery list items with department and purchased state"
+    },
+    "/recipe_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/RecipeReport" },
+      "description": "Moderation reports submitted by signed-in users"
+    }
+  }
+}

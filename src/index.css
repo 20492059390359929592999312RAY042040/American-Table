@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-teal-deep: #0F4C54;
+  --color-teal-darker: #0A363C;
+  --color-teal-muted: #2B6770;
+  --color-teal-wash: #E7F0F1;
+
+  --color-cream: #FAF7F1;
+  --color-cream-surface: #FFFFFF;
+  --color-cream-soft: #F2EDE4;
+  --color-border-hairline: #DCD3C4;
+  --color-border-strong: #C5B9A6;
+
+  --color-ink: #1E1B18;
+  --color-ink-secondary: #534D45;
+  --color-ink-muted: #716A61;
+
+  --color-hearth: #A94B1A;
+  --color-hearth-wash: #FBF1EB;
+  --color-sage: #1F5E43;
+  --color-sage-wash: #EBF5F0;
+  --color-crimson: #9B2C2C;
+  --color-crimson-wash: #FDF2F2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-teal-deep);
+      outline-offset: 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
